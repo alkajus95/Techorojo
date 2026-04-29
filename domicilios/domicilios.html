@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakura POS - Domicilios</title>
+    <link rel="stylesheet" href="domicilios.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+        <span class="kanji-decorative" style="
+  position: fixed;
+  top: 2rem;
+  left: 2rem;
+  font-size: 8rem;
+  line-height: 1;
+  display: block;
+  color: hsla(10, 80%, 55%, 0.08);
+  font-weight: 700;
+  user-select: none;
+  z-index: 0;
+">紅</span>
+
+<span class="kanji-decorative" style="
+  position: fixed;
+  bottom: 3rem;
+  right: 3rem;
+  font-size: 6rem;
+  line-height: 1;
+  display: block;
+  color: hsla(10, 80%, 55%, 0.08);
+  font-weight: 700;
+  user-select: none;
+  z-index: 0;
+">屋</span>
+    <div class="layout">
+        <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">麺</div>
+      <div>
+        <h3>USER 1</h3>
+        <span>Usuario de domicilios</span>
+      </div>
+    </div>
+
+    <nav>
+      <a href="../mesas/mesas_pedidos.html">Mesas</a>
+      <a href="../NewRapido/index.html">Rápido</a>
+      <a class="active">Domicilios</a>
+      <a href="../caja/caja.html">Caja</a>
+      <a href="../inventario/index.html">Inventario</a>
+      <a href="../historial/historial.html">Historial</a>
+      <a href="../menu/menu.html">Menú</a>
+    </nav>
+
+    <button class="logout" onclick="location.href = '../login/index.html'">Cerrar sesión</button>
+  </aside>
+
+        <main class="content">
+            <header class="header">
+                <div>
+                    <span class="breadcrumb">Administración</span>
+                    <h1>Domicilios</h1>
+                </div>
+                <button class="btn-primary" id="btnNuevo"><i class='bx bx-plus'></i> Nuevo Pedido</button>
+            </header>
+
+            <section class="stats">
+                <div class="stat"><span>Pendientes</span><h2 id="countPendientes">0</h2></div>
+                <div class="stat"><span>En Ruta</span><h2 id="countRuta">0</h2></div>
+                <div class="stat"><span>Entregados</span><h2 id="countEntregados">0</h2></div>
+            </section>
+
+            <section class="filter-bar">
+                <div class="search-container">
+                    <i class='bx bx-search'></i>
+                    <input type="text" id="searchInput" placeholder="Buscar cliente o dirección...">
+                </div>
+                <div class="tabs">
+                    <button class="tab-btn active" data-filter="todos">Todos</button>
+                    <button class="tab-btn" data-filter="pendiente">Pendientes</button>
+                    <button class="tab-btn" data-filter="ruta">En Ruta</button>
+                    <button class="tab-btn" data-filter="entregado">Entregados</button>
+                </div>
+            </section>
+
+            <section class="cards-grid" id="cardsContainer"></section>
+        </main>
+    </div>
+    <script src="domicilios.js"></script>
+</body>
+</html>

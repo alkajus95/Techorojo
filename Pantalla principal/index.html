@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Techos Rojos – Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red:#b41800;
+  --red-hover:#961400;
+  --bg:#ffffff;
+  --bg-soft:#fdfaf9;
+  --bg-muted:#f5f0ee;
+  --ink:#1a1208;
+  --ink-soft:#4a4038;
+  --muted:#9a8f89;
+  --border:rgba(180,24,0,.15);
+  --shadow-md:0 6px 22px rgba(60,20,10,.11);
+  --radius:14px;
+  --radius-lg:20px;
+
+  --font-body:'DM Sans', sans-serif;
+  --font-display:'Playfair Display', serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:var(--font-body);
+  background:var(--bg-soft);
+  color:var(--ink);
+}
+
+/* ─── HEADER ───────────────── */
+.header{
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  padding:20px 32px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.header h1{
+  font-family:var(--font-display);
+  font-size:26px;
+}
+
+.user-info{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.avatar{
+  width:42px;
+  height:42px;
+  background:var(--red);
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:700;
+}
+
+.user-text{
+  display:flex;
+  flex-direction:column;
+}
+
+.user-text strong{
+  font-size:14px;
+}
+
+.user-text span{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* ─── MAIN ───────────────── */
+.main{
+  padding:30px;
+}
+
+/* bienvenida */
+.welcome{
+  margin-bottom:28px;
+}
+
+.welcome h2{
+  font-family:var(--font-display);
+  font-size:28px;
+}
+
+.welcome p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* ─── GRID ───────────────── */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+
+/* tarjetas */
+.card{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:20px;
+  cursor:pointer;
+  transition:.2s;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-md);
+  border-color:var(--red);
+}
+
+.card-icon{
+  font-size:32px;
+}
+
+.card-title{
+  font-size:16px;
+  font-weight:700;
+}
+
+.card-desc{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* destacado */
+.card.primary{
+  background:var(--red);
+  color:white;
+  border:none;
+}
+
+.card.primary .card-desc{
+  color:rgba(255,255,255,.8);
+}
+
+/* footer */
+.footer{
+  margin-top:40px;
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Techos Rojos</h1>
+
+  <div class="user-info">
+    <div class="avatar">麺</div>
+    <div class="user-text">
+      <strong>USER 1</strong>
+      <span>Mesero</span>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="welcome">
+    <h2>Panel principal</h2>
+    <p>Selecciona una sección para comenzar a trabajar</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card primary" onclick="go('mesas')">
+      <div class="card-icon">🍽️</div>
+      <div class="card-title">Mesas</div>
+      <div class="card-desc">Gestiona clientes, cuentas y pedidos en mesa</div>
+    </div>
+
+    <div class="card" onclick="go('rapido')">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">Rápido</div>
+      <div class="card-desc">Pedidos rápidos sin asignar mesa</div>
+    </div>
+
+    <div class="card" onclick="go('domicilios')">
+      <div class="card-icon">🛵</div>
+      <div class="card-title">Domicilios</div>
+      <div class="card-desc">Gestiona pedidos para entrega</div>
+    </div>
+
+    <div class="card" onclick="go('caja')">
+      <div class="card-icon">💳</div>
+      <div class="card-title">Caja</div>
+      <div class="card-desc">Pagos, cierres y movimientos</div>
+    </div>
+
+    <div class="card" onclick="go('inventario')">
+      <div class="card-icon">📦</div>
+      <div class="card-title">Inventario</div>
+      <div class="card-desc">Control de productos e insumos</div>
+    </div>
+
+    <div class="card" onclick="go('historial')">
+      <div class="card-icon">📜</div>
+      <div class="card-title">Historial</div>
+      <div class="card-desc">Consulta pedidos anteriores</div>
+    </div>
+
+    <div class="card" onclick="go('menu')">
+      <div class="card-icon">📋</div>
+      <div class="card-title">Menú</div>
+      <div class="card-desc">Administra platos y precios</div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Sistema POS • Techos Rojos
+  </div>
+
+</div>
+
+<script>
+function go(section){
+  const routes = {
+    mesas: "../mesas/mesas_pedidos.html",
+    rapido: "../NewRapido/index.html",
+    domicilios: "../domicilios/domicilios.html",
+    caja: "../caja/caja.html",
+    inventario: "../inventario/index.html",
+    historial: "../historial/historial.html",
+    menu: "../menu/menu.html"
+  };
+
+  window.location.href = routes[section];
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Techos Rojos – Mesas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red:        #b41800;
+      --red-hover:  #961400;
+      --red-dark:   #7e1100;
+      --red-soft:   #fae8e5;
+      --red-ghost:  rgba(180,24,0,.08);
+      --red-glow:   rgba(180,24,0,.15);
+      --bg:         #ffffff;
+      --bg-soft:    #fdfaf9;
+      --bg-muted:   #f5f0ee;
+      --bg-warm:    #faf6f4;
+      --ink:        #1a1208;
+      --ink-soft:   #4a4038;
+      --muted:      #9a8f89;
+      --border:     rgba(180,24,0,.18);
+      --border-light: rgba(180,24,0,.10);
+      --green:      #1a7a4a;
+      --green-soft: #e8f5ee;
+      --amber:      #c47a00;
+      --amber-soft: #fff3db;
+      --radius:     12px;
+      --radius-lg:  18px;
+      --radius-xl:  26px;
+      --shadow-sm:  0 1px 4px rgba(60,20,10,.07);
+      --shadow-md:  0 6px 22px rgba(60,20,10,.11);
+      --shadow-lg:  0 18px 52px rgba(60,20,10,.16);
+      --t:          .2s cubic-bezier(.4,0,.2,1);
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-mono:    'JetBrains Mono', monospace;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { height:100%; }
+    body { font-family:var(--font-body); background:var(--bg-soft); color:var(--ink); -webkit-font-smoothing:antialiased; overflow:hidden; }
+
+    .app { display:flex; height:100vh; }
+
+    /* ─── SIDEBAR ─────────────────────────────────── */
+    .sidebar { width:220px; height:100vh; background:var(--red); display:flex; flex-direction:column; padding:1.25rem; z-index:50; overflow:hidden; flex-shrink:0; }
+    .brand { display:flex; align-items:center; gap:.75rem; padding-bottom:1.25rem; border-bottom:1px solid rgba(255,255,255,.18); margin-bottom:1.25rem; flex-shrink:0; }
+    .logo { width:44px; height:44px; background:white; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; font-family:'Noto Serif SC',serif; font-size:1.3rem; color:var(--red); font-weight:700; }
+    .brand h3 { font-size:.9rem; font-weight:700; color:white; line-height:1.2; margin:0; }
+    .brand span { font-size:.72rem; color:rgba(255,255,255,.7); display:block; }
+    nav { display:flex; flex-direction:column; gap:.3rem; flex:1; }
+    nav a { display:flex; align-items:center; gap:.6rem; padding:.75rem 1rem; border-radius:12px; font-size:.875rem; font-weight:600; color:rgba(255,255,255,.75); transition:var(--t); font-family:'Quicksand',sans-serif; min-height:44px; text-decoration:none; cursor:pointer; }
+    nav a:hover { background:rgba(255,255,255,.12); color:white; }
+    nav a.active { background:white; color:var(--red); box-shadow:var(--shadow-md); }
+    .sidebar-footer { margin-top:auto; }
+    .logout-btn { width:100%; background:rgba(255,255,255,0.1); border:none; color:white; cursor:pointer; padding:12px; border-radius:var(--radius); font-weight:500; font-family:var(--font-body); font-size:.875rem; transition:background 0.2s; }
+    .logout-btn:hover { background:rgba(255,255,255,0.2); }
+
+    /* ─── MAIN ────────────────────────────────────── */
+    .main { flex:1; display:flex; flex-direction:column; overflow:hidden; background:var(--bg-soft); }
+
+    /* ─── TOPBAR ──────────────────────────────────── */
+    .topbar { background:var(--bg); border-bottom:1px solid var(--border-light); padding:16px 28px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-shrink:0; }
+    .topbar-left { display:flex; align-items:baseline; gap:14px; }
+    .topbar h1 { font-family:var(--font-display); font-size:26px; font-weight:700; color:var(--ink); }
+    .stats-pills { display:flex; gap:8px; }
+    .pill { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:600; border:1px solid transparent; }
+    .pill.active-pill { background:var(--green-soft); color:var(--green); border-color:rgba(26,122,74,.2); }
+    .pill.inactive-pill { background:var(--bg-muted); color:var(--muted); border-color:var(--border-light); }
+    .pill-dot { width:6px; height:6px; border-radius:50%; background:currentColor; }
+    .topbar-actions { display:flex; gap:8px; align-items:center; }
+
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:9px 16px; border-radius:var(--radius); font-size:13px; font-weight:600; font-family:var(--font-body); cursor:pointer; border:none; transition:var(--t); }
+    .btn-primary { background:var(--red); color:white; }
+    .btn-primary:hover:not(:disabled) { background:var(--red-hover); box-shadow:var(--shadow-md); }
+    .btn-outline { background:transparent; border:1px solid var(--border); color:var(--ink-soft); }
+    .btn-outline:hover:not(:disabled) { background:var(--red-ghost); color:var(--red); border-color:var(--red); }
+    .btn:disabled { opacity:.5; cursor:not-allowed; }
+    .btn .icon { font-size:14px; }
+    .btn-sm { padding:6px 12px; font-size:12px; border-radius:var(--radius); }
+
+    /* ─── FILTER BAR ──────────────────────────────── */
+    .filter-bar { padding:12px 28px; background:var(--bg); border-bottom:1px solid var(--border-light); display:flex; align-items:center; gap:8px; flex-shrink:0; }
+    .filter-chip { padding:6px 14px; border-radius:20px; font-size:12px; font-weight:600; border:1px solid var(--border-light); background:var(--bg-muted); color:var(--muted); cursor:pointer; transition:var(--t); }
+    .filter-chip.selected { background:var(--red); color:white; border-color:var(--red); }
+    .filter-chip:hover:not(.selected) { border-color:var(--red); color:var(--red); background:var(--red-ghost); }
+    .filter-label { font-size:12px; color:var(--muted); font-weight:500; margin-right:4px; }
+
+    /* ─── GRID AREA ───────────────────────────────── */
+    .grid-area { flex:1; overflow-y:auto; padding:24px 28px; }
+    .grid-area::-webkit-scrollbar { width:5px; }
+    .grid-area::-webkit-scrollbar-track { background:transparent; }
+    .grid-area::-webkit-scrollbar-thumb { background:var(--border); border-radius:10px; }
+    .tables-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:16px; }
+
+    /* ─── TABLE CARD ──────────────────────────────── */
+    .table-card { background:var(--bg); border-radius:var(--radius-lg); border:2px solid var(--border-light); padding:20px 16px; text-align:center; cursor:pointer; transition:var(--t); position:relative; overflow:hidden; user-select:none; }
+    .table-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
+    .table-card:active { transform:translateY(0); }
+    .table-card.status-active { background:var(--red); border-color:var(--red-dark); }
+    .table-card.status-inactive { background:var(--bg-muted); border-color:var(--border-light); opacity:.75; }
+    .table-card:hover { border-color:var(--red); }
+    .table-card.status-active:hover { border-color:var(--red-dark); }
+    .tc-number { font-family:var(--font-mono); font-size:11px; font-weight:500; position:absolute; top:10px; left:12px; opacity:.6; }
+    .table-card.status-active .tc-number { color:rgba(255,255,255,.7); }
+    .table-card.status-inactive .tc-number { color:var(--muted); }
+    .tc-accounts-badge { position:absolute; top:8px; right:8px; background:rgba(255,255,255,.25); color:white; border-radius:10px; padding:2px 7px; font-size:10px; font-weight:700; display:none; }
+    .table-card.status-active .tc-accounts-badge { display:block; }
+    .tc-icon { font-size:36px; margin:18px 0 10px; display:block; filter:drop-shadow(0 2px 4px rgba(0,0,0,.15)); }
+    .tc-name { font-size:14px; font-weight:700; margin-bottom:4px; }
+    .table-card.status-active .tc-name { color:white; }
+    .table-card.status-inactive .tc-name { color:var(--ink-soft); }
+    .tc-status { font-size:11px; font-weight:500; padding:3px 8px; border-radius:10px; display:inline-block; }
+    .table-card.status-active .tc-status { background:rgba(255,255,255,.2); color:rgba(255,255,255,.9); }
+    .table-card.status-inactive .tc-status { background:var(--bg-soft); color:var(--muted); }
+    .tc-total { font-size:13px; font-weight:700; color:rgba(255,255,255,.95); margin-top:6px; font-family:var(--font-mono); }
+
+    /* ─── MODAL ───────────────────────────────────── */
+    .overlay { position:fixed; inset:0; background:rgba(10,5,0,.5); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; z-index:100; padding:20px; animation:fadeIn .15s ease; }
+    .overlay.hidden { display:none; }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .modal { background:var(--bg); border-radius:var(--radius-xl); box-shadow:var(--shadow-lg); border:1px solid var(--border-light); width:min(640px,100%); max-height:90vh; overflow-y:auto; animation:slideUp .2s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes slideUp { from{transform:translateY(20px);opacity:0} to{transform:none;opacity:1} }
+    .modal::-webkit-scrollbar { width:4px; }
+    .modal::-webkit-scrollbar-thumb { background:var(--border); border-radius:10px; }
+    .modal-header { padding:22px 24px 18px; border-bottom:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:flex-start; gap:16px; position:sticky; top:0; background:var(--bg); z-index:1; }
+    .modal-title-group { flex:1; }
+    .modal-title { font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--ink); margin-bottom:4px; }
+    .modal-subtitle { font-size:13px; color:var(--muted); display:flex; align-items:center; gap:8px; }
+    .status-badge { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; padding:3px 10px; border-radius:20px; }
+    .status-badge.active { background:var(--red-soft); color:var(--red); }
+    .status-badge.inactive { background:var(--bg-muted); color:var(--muted); }
+    .status-badge .dot { width:6px; height:6px; border-radius:50%; background:currentColor; }
+    .modal-close { width:32px; height:32px; border:none; background:var(--bg-muted); border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--ink-soft); transition:var(--t); flex-shrink:0; }
+    .modal-close:hover { background:var(--red-soft); color:var(--red); }
+
+    /* Tabs */
+    .modal-tabs { display:flex; border-bottom:1px solid var(--border-light); padding:0 24px; }
+    .tab-btn { padding:12px 16px; border:none; background:transparent; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; transition:var(--t); font-family:var(--font-body); }
+    .tab-btn.active { color:var(--red); border-bottom-color:var(--red); }
+    .tab-btn:hover:not(.active) { color:var(--ink-soft); }
+    .tab-panel { display:none; padding:20px 24px; }
+    .tab-panel.active { display:block; }
+
+    /* Quick actions */
+    .quick-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:20px; }
+    .qa-btn { display:flex; align-items:center; gap:8px; padding:12px 14px; border-radius:var(--radius); border:1px solid var(--border-light); background:var(--bg-muted); color:var(--ink-soft); font-size:13px; font-weight:600; cursor:pointer; transition:var(--t); font-family:var(--font-body); }
+    .qa-btn:hover { background:var(--red-ghost); border-color:var(--red); color:var(--red); }
+    .qa-btn .qa-icon { font-size:16px; }
+    .qa-btn.danger:hover { background:#fae8e5; color:var(--red-dark); border-color:var(--red); }
+
+    /* Accounts */
+    .accounts-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .accounts-list { display:flex; flex-direction:column; gap:10px; }
+    .account-card { border:1px solid var(--border-light); border-radius:var(--radius); overflow:hidden; transition:var(--t); }
+    .account-card:hover { border-color:var(--red); box-shadow:var(--shadow-sm); }
+    .account-head { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; background:var(--bg-muted); cursor:pointer; }
+    .account-head-left { display:flex; align-items:center; gap:10px; }
+    .account-num { width:26px; height:26px; background:var(--red); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:white; font-family:var(--font-mono); }
+    .account-name { font-size:13px; font-weight:600; color:var(--ink); }
+    .account-items-count { font-size:11px; color:var(--muted); }
+    .account-total { font-family:var(--font-mono); font-size:14px; font-weight:700; color:var(--red); }
+    .account-actions { display:flex; gap:6px; padding:0 4px; }
+    .acc-action { padding:4px 8px; border-radius:8px; border:1px solid var(--border-light); background:white; font-size:11px; font-weight:600; color:var(--ink-soft); cursor:pointer; transition:var(--t); }
+    .acc-action:hover { background:var(--red); color:white; border-color:var(--red); }
+    .acc-action.cobrar { background:var(--green); color:white; border-color:var(--green); }
+    .acc-action.cobrar:hover { background:#156b3e; }
+    .account-items { padding:0 14px; max-height:0; overflow:hidden; transition:max-height .3s ease, padding .3s ease; }
+    .account-items.open { max-height:600px; padding:12px 14px; }
+    .item-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border-light); }
+    .item-row:last-child { border-bottom:none; }
+    .item-name { flex:1; font-size:13px; color:var(--ink-soft); }
+    .item-qty { display:flex; align-items:center; gap:6px; }
+    .qty-btn { width:22px; height:22px; border:1px solid var(--border); background:white; border-radius:6px; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--ink); transition:var(--t); line-height:1; }
+    .qty-btn:hover { background:var(--red); color:white; border-color:var(--red); }
+    .qty-num { font-family:var(--font-mono); font-size:13px; font-weight:600; min-width:20px; text-align:center; color:var(--ink); }
+    .item-price { font-family:var(--font-mono); font-size:13px; font-weight:600; color:var(--ink); min-width:60px; text-align:right; }
+    .item-obs-btn { padding:3px 7px; border:1px solid var(--border-light); background:transparent; border-radius:6px; font-size:10px; font-weight:600; color:var(--muted); cursor:pointer; transition:var(--t); }
+    .item-obs-btn:hover { border-color:var(--amber); color:var(--amber); }
+    .item-obs-btn.has-obs { border-color:var(--amber); color:var(--amber); background:var(--amber-soft); }
+    .item-del { width:22px; height:22px; border:none; background:transparent; color:var(--muted); cursor:pointer; font-size:14px; border-radius:4px; transition:var(--t); display:flex; align-items:center; justify-content:center; }
+    .item-del:hover { background:var(--red-soft); color:var(--red); }
+
+    /* ══════════════════════════════════════════════
+       ADD PRODUCT ROW — nuevo selector de menú
+    ══════════════════════════════════════════════ */
+    .add-product-row {
+      margin-top: 12px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+
+    /* barra de búsqueda + botón */
+    .add-product-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .add-product-search-icon {
+      padding: 0 10px;
+      font-size: 14px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .add-product-search {
+      flex: 1;
+      padding: 9px 4px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      outline: none;
+    }
+    .add-product-search::placeholder { color: var(--muted); }
+
+    /* categorías */
+    .add-product-cats {
+      display: flex;
+      gap: 6px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-light);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .add-product-cats::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid var(--border-light);
+      background: var(--bg-muted);
+      color: var(--muted);
+      transition: var(--t);
+    }
+    .cat-chip.active { background: var(--red); color: white; border-color: var(--red); }
+    .cat-chip:hover:not(.active) { border-color: var(--red); color: var(--red); }
+
+    /* lista de productos */
+    .add-product-list {
+      max-height: 180px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .add-product-list::-webkit-scrollbar { width: 4px; }
+    .add-product-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+    .menu-item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: background var(--t);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .menu-item-row:last-child { border-bottom: none; }
+    .menu-item-row:hover { background: var(--red-ghost); }
+    .menu-item-row.selected { background: var(--red-soft); }
+
+    .mi-emoji { font-size: 18px; flex-shrink: 0; }
+    .mi-info { flex: 1; min-width: 0; }
+    .mi-name { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mi-cat  { font-size: 10px; color: var(--muted); margin-top: 1px; }
+    .mi-price { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--green); flex-shrink: 0; }
+    .mi-add-btn {
+      width: 26px; height: 26px;
+      border-radius: 8px;
+      border: none;
+      background: var(--red);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: var(--t);
+      line-height: 1;
+    }
+    .mi-add-btn:hover { background: var(--red-hover); transform: scale(1.1); }
+
+    .menu-empty {
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Split / receipt */
+    .split-section { margin-top:16px; padding:16px; background:var(--bg-muted); border-radius:var(--radius); border:1px solid var(--border-light); }
+    .split-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:12px; }
+    .split-row label { font-size:13px; color:var(--ink-soft); font-weight:500; }
+    .split-input { width:80px; padding:8px 10px; border:1px solid var(--border); border-radius:var(--radius); font-size:14px; font-weight:600; font-family:var(--font-mono); color:var(--ink); background:white; outline:none; text-align:center; }
+    .split-input:focus { border-color:var(--red); }
+    .split-result { display:flex; justify-content:space-between; font-size:14px; }
+    .split-result strong { font-family:var(--font-mono); color:var(--red); font-size:16px; }
+
+    /* Change table */
+    .change-table-overlay { position:fixed; inset:0; background:rgba(10,5,0,.4); display:flex; align-items:center; justify-content:center; z-index:200; padding:20px; }
+    .change-table-overlay.hidden { display:none; }
+    .change-table-modal { background:var(--bg); border-radius:var(--radius-lg); padding:24px; width:min(480px,100%); box-shadow:var(--shadow-lg); }
+    .change-table-modal h4 { font-size:17px; font-weight:700; margin-bottom:4px; color:var(--ink); }
+    .change-table-modal p { font-size:13px; color:var(--muted); margin-bottom:16px; }
+    .change-table-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(80px,1fr)); gap:10px; margin-bottom:16px; }
+    .ct-option { padding:12px 8px; border:1px solid var(--border-light); border-radius:var(--radius); text-align:center; cursor:pointer; transition:var(--t); font-size:13px; font-weight:600; color:var(--ink-soft); }
+    .ct-option:hover { border-color:var(--red); color:var(--red); background:var(--red-ghost); }
+    .ct-option.occupied { opacity:.5; cursor:not-allowed; }
+    .ct-option .ct-icon { font-size:18px; display:block; margin-bottom:4px; }
+
+    /* Obs modal */
+    .obs-overlay { position:fixed; inset:0; background:rgba(10,5,0,.4); display:flex; align-items:center; justify-content:center; z-index:200; padding:20px; }
+    .obs-overlay.hidden { display:none; }
+    .obs-modal { background:var(--bg); border-radius:var(--radius-lg); padding:24px; width:min(400px,100%); box-shadow:var(--shadow-lg); }
+    .obs-modal h4 { font-size:16px; font-weight:700; margin-bottom:12px; color:var(--ink); }
+    .obs-textarea { width:100%; min-height:90px; border:1px solid var(--border); border-radius:var(--radius); padding:12px; font-size:13px; color:var(--ink); font-family:var(--font-body); resize:vertical; outline:none; background:var(--bg-muted); }
+    .obs-textarea:focus { border-color:var(--red); box-shadow:0 0 0 3px var(--red-ghost); }
+    .obs-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
+
+    /* Receipt */
+    .receipt-area { font-family:var(--font-mono); font-size:13px; }
+    .receipt-divider { border:none; border-top:1px dashed var(--border); margin:12px 0; }
+    .receipt-row { display:flex; justify-content:space-between; margin-bottom:6px; }
+    .receipt-total { font-size:16px; font-weight:700; }
+
+    /* Toast */
+    .toast-container { position:fixed; top:20px; right:20px; display:flex; flex-direction:column; gap:8px; z-index:999; }
+    .toast { background:var(--ink); color:white; padding:10px 16px; border-radius:var(--radius); font-size:13px; font-weight:500; box-shadow:var(--shadow-lg); animation:toastIn .25s ease, toastOut .3s ease 2.7s forwards; display:flex; align-items:center; gap:8px; }
+    .toast.success { background:var(--green); }
+    .toast.warning { background:var(--amber); }
+    @keyframes toastIn { from{transform:translateX(20px);opacity:0} to{transform:none;opacity:1} }
+    @keyframes toastOut { to{transform:translateX(20px);opacity:0} }
+
+    /* Util */
+    .hidden { display:none !important; }
+    .empty-state { grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--muted); }
+    .empty-state .es-icon { font-size:48px; margin-bottom:12px; display:block; opacity:.5; }
+    .empty-state p { font-size:14px; }
+    .section-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:10px; }
+    .divider { border:none; border-top:1px solid var(--border-light); margin:16px 0; }
+  </style>
+</head>
+<body>
+
+<span style="position:fixed;top:2rem;left:2rem;font-size:8rem;line-height:1;display:block;color:hsla(10,80%,55%,0.08);font-weight:700;user-select:none;z-index:0;pointer-events:none;">紅</span>
+<span style="position:fixed;bottom:3rem;right:3rem;font-size:6rem;line-height:1;display:block;color:hsla(10,80%,55%,0.08);font-weight:700;user-select:none;z-index:0;pointer-events:none;">屋</span>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">麺</div>
+      <div><h3>USER 1</h3><span>Mesero</span></div>
+    </div>
+    <nav>
+      <a class="active" href="#">Mesas</a>
+      <a href="../NewRapido/index.html">Rapido</a>
+      <a href="../domicilios/domicilios.html">Domicilios</a>
+      <a href="../caja/caja.html">Caja</a>
+      <a href="../inventario/index.html">Inventario</a>
+      <a href="../historial/historial.html">Historial</a>
+      <a href="../menu/menu.html">Menú</a>
+    </nav>
+<div class="sidebar-footer">
+      <button class="logout-btn" onclick="location.href = '../login/index.html'"">Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <h1>Mesas</h1>
+        <div class="stats-pills">
+          <span class="pill active-pill"><span class="pill-dot"></span><span id="active-count">0</span> activas</span>
+          <span class="pill inactive-pill"><span class="pill-dot"></span><span id="inactive-count">0</span> libres</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-outline" id="btn-remove"><span class="icon">−</span> Eliminar</button>
+        <button class="btn btn-primary" id="btn-add"><span class="icon">＋</span> Añadir mesa</button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Ver:</span>
+      <button class="filter-chip selected" data-filter="all">Todas</button>
+      <button class="filter-chip" data-filter="active">Con clientes</button>
+      <button class="filter-chip" data-filter="inactive">Libres</button>
+    </div>
+
+    <div class="grid-area">
+      <div class="tables-grid" id="tables-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PRINCIPAL -->
+<div class="overlay hidden" id="main-modal-overlay">
+  <div class="modal" id="main-modal">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <div class="modal-title" id="modal-title">Mesa 1</div>
+        <div class="modal-subtitle">
+          <span class="status-badge active" id="modal-status-badge"><span class="dot"></span><span id="modal-status-text">Activa</span></span>
+          <span id="modal-accounts-info" style="color:var(--muted);font-size:12px;"></span>
+        </div>
+      </div>
+      <button class="modal-close" id="modal-close">×</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="tab-btn active" data-tab="acciones">Acciones</button>
+      <button class="tab-btn" data-tab="cuentas">Cuentas</button>
+      <button class="tab-btn" data-tab="comprobante">Comprobante</button>
+    </div>
+
+    <!-- TAB ACCIONES -->
+    <div class="tab-panel active" id="tab-acciones">
+      <div class="section-label">Gestión de mesa</div>
+      <div class="quick-actions">
+        <button class="qa-btn" id="qa-toggle-status"><span class="qa-icon">🔄</span> Cambiar estado</button>
+        <button class="qa-btn" id="qa-change-table"><span class="qa-icon">↔️</span> Cambiar mesa</button>
+        <button class="qa-btn" id="qa-new-account"><span class="qa-icon">➕</span> Nueva cuenta</button>
+        <button class="qa-btn" id="qa-join-accounts"><span class="qa-icon">🔗</span> Unir cuentas</button>
+        <button class="qa-btn" id="qa-reprint"><span class="qa-icon">🖨️</span> Reimprimir</button>
+        <button class="qa-btn danger" id="qa-delete-table"><span class="qa-icon">🗑️</span> Eliminar mesa</button>
+      </div>
+    </div>
+
+    <!-- TAB CUENTAS -->
+    <div class="tab-panel" id="tab-cuentas">
+      <div class="accounts-header">
+        <div><div class="section-label" style="margin-bottom:0">Cuentas abiertas</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" id="btn-add-account">+ Cuenta</button>
+        </div>
+      </div>
+      <div class="accounts-list" id="accounts-list"></div>
+    </div>
+
+    <!-- TAB COMPROBANTE -->
+    <div class="tab-panel" id="tab-comprobante">
+      <div class="section-label">Vista de comprobante</div>
+      <div class="receipt-area" id="receipt-area"></div>
+      <div class="split-section">
+        <div class="split-row">
+          <label>Dividir entre</label>
+          <input type="number" min="1" value="1" class="split-input" id="split-input">
+        </div>
+        <div class="receipt-divider"></div>
+        <div class="split-result">
+          <span>Por persona</span>
+          <strong id="split-result">$0.00</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OBS MODAL -->
+<div class="obs-overlay hidden" id="obs-overlay">
+  <div class="obs-modal">
+    <h4>Observación del producto</h4>
+    <textarea class="obs-textarea" id="obs-textarea" placeholder="Ej: sin cebolla, término medio, extra salsa…"></textarea>
+    <div class="obs-actions">
+      <button class="btn btn-outline btn-sm" id="obs-cancel">Cancelar</button>
+      <button class="btn btn-primary btn-sm" id="obs-save">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHANGE TABLE MODAL -->
+<div class="change-table-overlay hidden" id="change-table-overlay">
+  <div class="change-table-modal">
+    <h4>Cambiar mesa</h4>
+    <p id="change-table-subtitle">Selecciona la mesa destino (libres)</p>
+    <div class="change-table-grid" id="change-table-grid"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn btn-outline btn-sm" id="change-table-cancel">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  MENÚ SIMULADO
+// ═══════════════════════════════════════════════════════
+const MENU = [
+  // Entradas
+  { id:'m1',  name:'Ensalada César',       cat:'Entradas',   price:12000, emoji:'🥗' },
+  { id:'m2',  name:'Sopa del día',         cat:'Entradas',   price:8500,  emoji:'🍲' },
+  { id:'m3',  name:'Rollitos primavera',   cat:'Entradas',   price:9500,  emoji:'🥟' },
+  { id:'m4',  name:'Alitas BBQ',           cat:'Entradas',   price:14000, emoji:'🍗' },
+  // Principales
+  { id:'m5',  name:'Pollo a la plancha',   cat:'Principales',price:22000, emoji:'🍽️' },
+  { id:'m6',  name:'Filete empanizado',    cat:'Principales',price:24000, emoji:'🥩' },
+  { id:'m7',  name:'Pizza familiar',       cat:'Principales',price:30000, emoji:'🍕' },
+  { id:'m8',  name:'Pasta carbonara',      cat:'Principales',price:17500, emoji:'🍝' },
+  { id:'m9',  name:'Arroz con pollo',      cat:'Principales',price:19000, emoji:'🍚' },
+  { id:'m10', name:'Churrasco 400g',       cat:'Principales',price:35000, emoji:'🥩' },
+  { id:'m11', name:'Salmón al limón',      cat:'Principales',price:28000, emoji:'🐟' },
+  // Bebidas
+  { id:'m12', name:'Coca-Cola',            cat:'Bebidas',    price:4500,  emoji:'🥤' },
+  { id:'m13', name:'Agua mineral',         cat:'Bebidas',    price:3500,  emoji:'💧' },
+  { id:'m14', name:'Limonada natural',     cat:'Bebidas',    price:6000,  emoji:'🍋' },
+  { id:'m15', name:'Jugo de naranja',      cat:'Bebidas',    price:5500,  emoji:'🍊' },
+  { id:'m16', name:'Cerveza',              cat:'Bebidas',    price:7000,  emoji:'🍺' },
+  { id:'m17', name:'Vino tinto (copa)',    cat:'Bebidas',    price:12000, emoji:'🍷' },
+  // Postres
+  { id:'m18', name:'Tiramisú',             cat:'Postres',    price:9000,  emoji:'🍮' },
+  { id:'m19', name:'Brownie con helado',   cat:'Postres',    price:8500,  emoji:'🍫' },
+  { id:'m20', name:'Flan de caramelo',     cat:'Postres',    price:7500,  emoji:'🍯' },
+  { id:'m21', name:'Helado 3 sabores',     cat:'Postres',    price:6500,  emoji:'🍨' },
+];
+
+const CATS = ['Todas', ...new Set(MENU.map(p => p.cat))];
+
+// ═══════════════════════════════════════════════════════
+//  ESTADO
+// ═══════════════════════════════════════════════════════
+let tables = [
+  { id:1, number:1, status:'active', accounts:[
+    { id:'a1', name:'Cuenta 1', items:[
+      { id:'i1', name:'Ensalada César', price:12000, qty:1, obs:'', emoji:'🥗' },
+      { id:'i2', name:'Pollo a la plancha', price:22000, qty:1, obs:'término bien cocido', emoji:'🍽️' },
+      { id:'i3', name:'Coca-Cola', price:4500, qty:2, obs:'', emoji:'🥤' }
+    ]},
+    { id:'a2', name:'Cuenta 2', items:[
+      { id:'i4', name:'Tiramisú', price:9000, qty:1, obs:'', emoji:'🍮' }
+    ]}
+  ]},
+  { id:2, number:2, status:'inactive', accounts:[] },
+  { id:3, number:3, status:'active', accounts:[
+    { id:'a3', name:'Cuenta 1', items:[
+      { id:'i5', name:'Sopa del día', price:8500, qty:1, obs:'', emoji:'🍲' },
+      { id:'i6', name:'Filete empanizado', price:24000, qty:1, obs:'con papas fritas', emoji:'🥩' }
+    ]}
+  ]},
+  { id:4, number:4, status:'active', accounts:[
+    { id:'a4', name:'Cuenta 1', items:[
+      { id:'i7', name:'Pizza familiar', price:30000, qty:1, obs:'', emoji:'🍕' },
+      { id:'i8', name:'Agua mineral', price:3500, qty:3, obs:'', emoji:'💧' }
+    ]}
+  ]},
+  { id:5, number:5, status:'inactive', accounts:[] },
+  { id:6, number:6, status:'active', accounts:[
+    { id:'a5', name:'Cuenta 1', items:[
+      { id:'i9', name:'Pasta carbonara', price:17500, qty:1, obs:'', emoji:'🍝' }
+    ]}
+  ]},
+];
+
+let activeFilter = 'all';
+let activeTableId = null;
+let activeObsItem = null;
+let activeMoveFromAccount = null;
+let nextTableNum = 7;
+
+// estado del selector de menú por cuenta
+const selectorState = {}; // accId -> { search, cat }
+
+// ═══════════════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════════════
+const uid = (p) => `${p}${Date.now()}${Math.random().toString(36).slice(2,5)}`;
+const fmt = (n) => '$' + n.toLocaleString('es-CO', {minimumFractionDigits:0});
+const getTable = () => tables.find(t => t.id === activeTableId);
+const accountTotal = (acc) => acc.items.reduce((s,i) => s + i.price * i.qty, 0);
+const tableGrandTotal = (tbl) => tbl.accounts.reduce((s,a) => s + accountTotal(a), 0);
+
+function toast(msg, type = '') {
+  const el = document.createElement('div');
+  el.className = 'toast' + (type ? ' ' + type : '');
+  el.textContent = msg;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(() => el.remove(), 3100);
+}
+
+// ═══════════════════════════════════════════════════════
+//  RENDER GRID
+// ═══════════════════════════════════════════════════════
+function renderGrid() {
+  const grid = document.getElementById('tables-grid');
+  const filtered = activeFilter === 'all' ? tables
+    : activeFilter === 'active' ? tables.filter(t => t.status === 'active')
+    : tables.filter(t => t.status === 'inactive');
+
+  document.getElementById('active-count').textContent = tables.filter(t => t.status === 'active').length;
+  document.getElementById('inactive-count').textContent = tables.filter(t => t.status === 'inactive').length;
+
+  grid.innerHTML = '';
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-state"><span class="es-icon">🪑</span><p>No hay mesas con este filtro</p></div>';
+    return;
+  }
+
+  filtered.forEach(t => {
+    const card = document.createElement('div');
+    const isActive = t.status === 'active';
+    const accountCount = t.accounts.length;
+    const total = tableGrandTotal(t);
+    card.className = `table-card status-${t.status}`;
+    card.innerHTML = `
+      <span class="tc-number">#${t.number}</span>
+      ${isActive && accountCount > 0 ? `<span class="tc-accounts-badge">${accountCount} cuenta${accountCount > 1 ? 's' : ''}</span>` : ''}
+      <span class="tc-icon">${isActive ? '🍽️' : '🪑'}</span>
+      <div class="tc-name">Mesa ${t.number}</div>
+      <div class="tc-status">${isActive ? 'Con clientes' : 'Libre'}</div>
+      ${isActive && total > 0 ? `<div class="tc-total">${fmt(total)}</div>` : ''}
+    `;
+    card.addEventListener('click', () => openModal(t.id));
+    grid.appendChild(card);
+  });
+  document.getElementById('btn-remove').disabled = tables.length <= 1;
+}
+
+// ═══════════════════════════════════════════════════════
+//  MODAL
+// ═══════════════════════════════════════════════════════
+function openModal(tableId) {
+  activeTableId = tableId;
+  const t = getTable();
+  document.getElementById('modal-title').textContent = `Mesa ${t.number}`;
+  updateModalStatus(t);
+  switchTab('acciones');
+  document.getElementById('main-modal-overlay').classList.remove('hidden');
+  renderAccountsTab();
+}
+
+function closeModal() {
+  document.getElementById('main-modal-overlay').classList.add('hidden');
+  activeTableId = null;
+}
+
+function updateModalStatus(t) {
+  const badge = document.getElementById('modal-status-badge');
+  badge.className = `status-badge ${t.status}`;
+  document.getElementById('modal-status-text').textContent = t.status === 'active' ? 'Con clientes' : 'Libre';
+  document.getElementById('modal-accounts-info').textContent =
+    t.accounts.length > 0 ? `· ${t.accounts.length} cuenta(s) · Total: ${fmt(tableGrandTotal(t))}` : '';
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+  if (tabName === 'cuentas') renderAccountsTab();
+  if (tabName === 'comprobante') renderReceipt();
+}
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+// ═══════════════════════════════════════════════════════
+//  ACCOUNTS TAB
+// ═══════════════════════════════════════════════════════
+function renderAccountsTab() {
+  const t = getTable(); if (!t) return;
+  const list = document.getElementById('accounts-list');
+  list.innerHTML = '';
+
+  if (!t.accounts.length) {
+    list.innerHTML = '<div style="text-align:center;padding:30px;color:var(--muted);font-size:13px;">No hay cuentas abiertas.<br>Crea una nueva cuenta para empezar.</div>';
+    return;
+  }
+
+  t.accounts.forEach((acc, ai) => {
+    const total = accountTotal(acc);
+    // Inicializar estado del selector si no existe
+    if (!selectorState[acc.id]) selectorState[acc.id] = { search: '', cat: 'Todas' };
+    const state = selectorState[acc.id];
+
+    const itemsHtml = acc.items.map(item => `
+      <div class="item-row">
+        <span class="item-name">
+          ${item.emoji ? item.emoji + ' ' : ''}${item.name}
+          ${item.obs ? `<br><span style="font-size:11px;color:var(--amber)">⚠ ${item.obs}</span>` : ''}
+        </span>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="changeQty('${acc.id}','${item.id}',-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${acc.id}','${item.id}',1)">+</button>
+        </div>
+        <span class="item-price">${fmt(item.price * item.qty)}</span>
+        <button class="item-obs-btn ${item.obs ? 'has-obs' : ''}" onclick="openObs('${acc.id}','${item.id}')">obs</button>
+        <button class="item-del" onclick="deleteItem('${acc.id}','${item.id}')" title="Eliminar">✕</button>
+      </div>
+    `).join('');
+
+    // Filtrar menú según búsqueda y categoría
+    const filtered = MENU.filter(p => {
+      const matchCat = state.cat === 'Todas' || p.cat === state.cat;
+      const matchSearch = p.name.toLowerCase().includes(state.search.toLowerCase());
+      return matchCat && matchSearch;
+    });
+
+    const menuHtml = filtered.length
+      ? filtered.map(p => `
+        <div class="menu-item-row" onclick="addProductFromMenu('${acc.id}','${p.id}')">
+          <span class="mi-emoji">${p.emoji}</span>
+          <div class="mi-info">
+            <div class="mi-name">${p.name}</div>
+            <div class="mi-cat">${p.cat}</div>
+          </div>
+          <span class="mi-price">${fmt(p.price)}</span>
+          <button class="mi-add-btn" onclick="event.stopPropagation();addProductFromMenu('${acc.id}','${p.id}')">+</button>
+        </div>`).join('')
+      : `<div class="menu-empty">Sin resultados para "<strong>${state.search}</strong>"</div>`;
+
+    const catsHtml = CATS.map(c =>
+      `<span class="cat-chip ${state.cat === c ? 'active' : ''}" onclick="setCat('${acc.id}','${c}')">${c}</span>`
+    ).join('');
+
+    const card = document.createElement('div');
+    card.className = 'account-card';
+    card.innerHTML = `
+      <div class="account-head" onclick="toggleAccordion(this)">
+        <div class="account-head-left">
+          <div class="account-num">${ai + 1}</div>
+          <div>
+            <div class="account-name">${acc.name}</div>
+            <div class="account-items-count">${acc.items.length} producto(s)</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="account-total">${fmt(total)}</span>
+          <div class="account-actions" onclick="event.stopPropagation()">
+            <button class="acc-action" onclick="separateAccount('${acc.id}')">Separar</button>
+            <button class="acc-action cobrar" onclick="chargeAccount('${acc.id}')">Cobrar</button>
+          </div>
+        </div>
+      </div>
+      <div class="account-items open">
+        <div>${itemsHtml}</div>
+
+        <!-- ── SELECTOR DE MENÚ ── -->
+        <div class="add-product-row" id="selector-${acc.id}">
+          <div class="add-product-search-bar">
+            <span class="add-product-search-icon">🔍</span>
+            <input
+              class="add-product-search"
+              placeholder="Buscar en el menú…"
+              value="${state.search}"
+              oninput="setSearch('${acc.id}', this.value)"
+            >
+          </div>
+          <div class="add-product-cats">${catsHtml}</div>
+          <div class="add-product-list">${menuHtml}</div>
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function toggleAccordion(head) {
+  head.nextElementSibling.classList.toggle('open');
+}
+
+// ─── Selector state handlers ────────────────────────────
+function setSearch(accId, value) {
+  if (!selectorState[accId]) selectorState[accId] = { search: '', cat: 'Todas' };
+  selectorState[accId].search = value;
+  renderAccountsTab();
+  // Restaurar foco al input
+  setTimeout(() => {
+    const input = document.querySelector(`#selector-${accId} .add-product-search`);
+    if (input) { input.focus(); input.setSelectionRange(value.length, value.length); }
+  }, 0);
+}
+
+function setCat(accId, cat) {
+  if (!selectorState[accId]) selectorState[accId] = { search: '', cat: 'Todas' };
+  selectorState[accId].cat = cat;
+  renderAccountsTab();
+}
+
+// ─── Agregar desde menú ──────────────────────────────────
+function addProductFromMenu(accId, menuId) {
+  const t = getTable(); if (!t) return;
+  const acc = t.accounts.find(a => a.id === accId);
+  const prod = MENU.find(p => p.id === menuId);
+  if (!acc || !prod) return;
+
+  // Si ya existe el producto, aumentar cantidad
+  const existing = acc.items.find(i => i.name === prod.name);
+  if (existing) {
+    existing.qty++;
+    toast(`${prod.emoji} +1 ${prod.name}`, 'success');
+  } else {
+    acc.items.push({ id: uid('i'), name: prod.name, price: prod.price, qty: 1, obs: '', emoji: prod.emoji });
+    toast(`${prod.emoji} ${prod.name} agregado`, 'success');
+  }
+
+  renderAccountsTab();
+  renderGrid();
+  updateModalStatus(t);
+}
+
+// ═══════════════════════════════════════════════════════
+//  ITEM OPERATIONS
+// ═══════════════════════════════════════════════════════
+function changeQty(accId, itemId, delta) {
+  const t = getTable(); if (!t) return;
+  const acc = t.accounts.find(a => a.id === accId);
+  const item = acc?.items.find(i => i.id === itemId);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  renderAccountsTab();
+  renderGrid();
+  updateModalStatus(t);
+}
+
+function deleteItem(accId, itemId) {
+  const t = getTable(); if (!t) return;
+  const acc = t.accounts.find(a => a.id === accId);
+  if (!acc) return;
+  acc.items = acc.items.filter(i => i.id !== itemId);
+  if (!acc.items.length) {
+    t.accounts = t.accounts.filter(a => a.id !== accId);
+    toast('Cuenta vacía eliminada');
+  }
+  renderAccountsTab();
+  renderGrid();
+  updateModalStatus(t);
+}
+
+function openObs(accId, itemId) {
+  const t = getTable(); if (!t) return;
+  const acc = t.accounts.find(a => a.id === accId);
+  const item = acc?.items.find(i => i.id === itemId);
+  if (!item) return;
+  activeMoveFromAccount = accId;
+  activeObsItem = itemId;
+  document.getElementById('obs-textarea').value = item.obs || '';
+  document.getElementById('obs-overlay').classList.remove('hidden');
+}
+
+document.getElementById('obs-save').addEventListener('click', () => {
+  const t = getTable(); if (!t) return;
+  const acc = t.accounts.find(a => a.id === activeMoveFromAccount);
+  const item = acc?.items.find(i => i.id === activeObsItem);
+  if (item) { item.obs = document.getElementById('obs-textarea').value.trim(); toast('Observación guardada', 'success'); }
+  document.getElementById('obs-overlay').classList.add('hidden');
+  renderAccountsTab();
+});
+document.getElementById('obs-cancel').addEventListener('click', () => document.getElementById('obs-overlay').classList.add('hidden'));
+
+function chargeAccount(accId) {
+  const t = getTable(); if (!t) return;
+  const acc = t.accounts.find(a => a.id === accId);
+  if (!acc) return;
+  const total = accountTotal(acc);
+  t.accounts = t.accounts.filter(a => a.id !== accId);
+  if (!t.accounts.length) t.status = 'inactive';
+  toast(`✅ Cuenta cobrada: ${fmt(total)}`, 'success');
+  renderAccountsTab();
+  renderGrid();
+  updateModalStatus(t);
+}
+
+function separateAccount(accId) {
+  const t = getTable(); if (!t) return;
+  const acc = t.accounts.find(a => a.id === accId);
+  if (!acc || acc.items.length < 2) { toast('Se necesitan al menos 2 productos para separar', 'warning'); return; }
+  const item = acc.items.pop();
+  t.accounts.push({ id: uid('a'), name: `Cuenta ${t.accounts.length + 1}`, items: [item] });
+  toast('Producto separado en nueva cuenta', 'success');
+  renderAccountsTab();
+  updateModalStatus(t);
+}
+
+document.getElementById('qa-join-accounts').addEventListener('click', () => {
+  const t = getTable(); if (!t) return;
+  if (t.accounts.length < 2) { toast('Se necesitan al menos 2 cuentas para unir', 'warning'); return; }
+  const allItems = t.accounts.flatMap(a => a.items);
+  t.accounts = [{ id: uid('a'), name: 'Cuenta unificada', items: allItems }];
+  toast('Cuentas unidas exitosamente', 'success');
+  renderAccountsTab();
+  updateModalStatus(t);
+  switchTab('cuentas');
+});
+
+function addNewAccount() {
+  const t = getTable(); if (!t) return;
+  const newAcc = { id: uid('a'), name: `Cuenta ${t.accounts.length + 1}`, items: [] };
+  t.accounts.push(newAcc);
+  if (t.status === 'inactive') t.status = 'active';
+  renderAccountsTab();
+  renderGrid();
+  updateModalStatus(t);
+  switchTab('cuentas');
+  toast('Nueva cuenta creada', 'success');
+}
+document.getElementById('qa-new-account').addEventListener('click', addNewAccount);
+document.getElementById('btn-add-account').addEventListener('click', addNewAccount);
+
+// ═══════════════════════════════════════════════════════
+//  RECEIPT TAB
+// ═══════════════════════════════════════════════════════
+function renderReceipt() {
+  const t = getTable(); if (!t) return;
+  const area = document.getElementById('receipt-area');
+  const dateStr = new Date().toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' });
+  let html = `
+    <div style="text-align:center;margin-bottom:12px;">
+      <div style="font-weight:700;font-size:15px;">TECHOS ROJOS</div>
+      <div style="font-size:11px;color:var(--muted)">${dateStr}</div>
+      <div style="font-size:12px;margin-top:4px;">Mesa ${t.number}</div>
+    </div>
+    <hr class="receipt-divider">`;
+  let grand = 0;
+  t.accounts.forEach(acc => {
+    const total = accountTotal(acc);
+    grand += total;
+    html += `<div style="font-weight:700;font-size:12px;margin-bottom:6px;color:var(--red)">${acc.name}</div>`;
+    acc.items.forEach(item => {
+      html += `<div class="receipt-row"><span>${item.qty}× ${item.name}</span><span>${fmt(item.price * item.qty)}</span></div>`;
+    });
+    html += `<div class="receipt-row" style="margin-top:4px;padding-top:4px;border-top:1px solid var(--border-light)"><span>Subtotal</span><span style="font-weight:600">${fmt(total)}</span></div><hr class="receipt-divider">`;
+  });
+  html += `<div class="receipt-row receipt-total"><span>TOTAL</span><span style="color:var(--red)">${fmt(grand)}</span></div>`;
+  area.innerHTML = html;
+
+  const splitIn = document.getElementById('split-input');
+  const updateSplit = () => {
+    const n = Math.max(1, parseInt(splitIn.value) || 1);
+    document.getElementById('split-result').textContent = fmt(Math.ceil(grand / n));
+  };
+  splitIn.removeEventListener('input', splitIn._handler);
+  splitIn._handler = updateSplit;
+  splitIn.addEventListener('input', updateSplit);
+  updateSplit();
+}
+
+// ═══════════════════════════════════════════════════════
+//  ACCIONES MESA
+// ═══════════════════════════════════════════════════════
+document.getElementById('qa-toggle-status').addEventListener('click', () => {
+  const t = getTable(); if (!t) return;
+  t.status = t.status === 'active' ? 'inactive' : 'active';
+  updateModalStatus(t); renderGrid();
+  toast(`Mesa ${t.number} marcada como ${t.status === 'active' ? 'con clientes' : 'libre'}`, 'success');
+});
+
+document.getElementById('qa-change-table').addEventListener('click', () => {
+  const t = getTable(); if (!t) return;
+  const grid = document.getElementById('change-table-grid');
+  document.getElementById('change-table-subtitle').textContent = `Selecciona la mesa destino (actualmente Mesa ${t.number})`;
+  grid.innerHTML = '';
+  tables.filter(tb => tb.id !== t.id).forEach(tb => {
+    const opt = document.createElement('div');
+    opt.className = `ct-option ${tb.status === 'active' ? 'occupied' : ''}`;
+    opt.innerHTML = `<span class="ct-icon">${tb.status === 'active' ? '🍽️' : '🪑'}</span>Mesa ${tb.number}`;
+    if (tb.status !== 'active') {
+      opt.addEventListener('click', () => {
+        const oldNum = t.number; t.number = tb.number; tb.number = oldNum;
+        document.getElementById('change-table-overlay').classList.add('hidden');
+        document.getElementById('modal-title').textContent = `Mesa ${t.number}`;
+        renderGrid();
+        toast(`Mesa movida a Mesa ${t.number}`, 'success');
+      });
+    }
+    grid.appendChild(opt);
+  });
+  document.getElementById('change-table-overlay').classList.remove('hidden');
+});
+document.getElementById('change-table-cancel').addEventListener('click', () => document.getElementById('change-table-overlay').classList.add('hidden'));
+
+document.getElementById('qa-delete-table').addEventListener('click', () => {
+  const t = getTable(); if (!t) return;
+  if (tables.length <= 1) { toast('No puedes eliminar la única mesa', 'warning'); return; }
+  if (!window.confirm(`¿Eliminar Mesa ${t.number}? Se perderán todas las cuentas.`)) return;
+  tables = tables.filter(tb => tb.id !== t.id);
+  closeModal(); renderGrid();
+  toast(`Mesa ${t.number} eliminada`);
+});
+
+document.getElementById('qa-reprint').addEventListener('click', () => {
+  toast('🖨️ Comprobante enviado a impresora', 'success');
+  switchTab('comprobante');
+});
+
+document.getElementById('btn-add').addEventListener('click', () => {
+  const newTable = { id: Date.now(), number: nextTableNum++, status: 'inactive', accounts: [] };
+  tables.push(newTable); renderGrid();
+  toast(`Mesa ${newTable.number} agregada`, 'success');
+});
+
+document.getElementById('btn-remove').addEventListener('click', () => {
+  if (tables.length <= 1) return;
+  const last = tables[tables.length - 1];
+  if (last.accounts.length) { toast('No puedes eliminar una mesa con cuentas activas', 'warning'); return; }
+  tables.pop(); renderGrid();
+  toast('Mesa eliminada');
+});
+
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('selected'));
+    chip.classList.add('selected');
+    activeFilter = chip.dataset.filter;
+    renderGrid();
+  });
+});
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('main-modal-overlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+// ═══════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════
+renderGrid();
+</script>
+</body>
+</html>
