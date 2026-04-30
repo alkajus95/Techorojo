@@ -1,188 +1,97 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Historial · Sakura</title>
-    <link rel="stylesheet" href="historial.css" />
-        <script src="historial.js" defer></script>
-  </head>
-  <body>
-    <!-- Kanjis decorativos -->
-    <span class="kanji-decorative" style="
-      position: fixed;
-      top: 2rem;
-      left: 2rem;
-      font-size: 8rem;
-      line-height: 1;
-      display: block;
-      color: hsla(10, 80%, 55%, 0.08);
-      font-weight: 700;
-      user-select: none;
-      z-index: 0;
-    ">歴</span>
-
-    <span class="kanji-decorative" style="
-      position: fixed;
-      bottom: 3rem;
-      right: 3rem;
-      font-size: 6rem;
-      line-height: 1;
-      display: block;
-      color: hsla(10, 80%, 55%, 0.08);
-      font-weight: 700;
-      user-select: none;
-      z-index: 0;
-    ">史</span>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakura POS - Historial</title>
+    <link rel="stylesheet" href="historial.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <span class="kanji-decorative k-top">歴</span>
+    <span class="kanji-decorative k-bottom">史</span>
 
     <div class="layout">
-      <!-- SIDEBAR -->
-      <aside class="sidebar">
-        <div class="brand">
-          <div class="logo">麺</div>
-          <div>
-            <h3>USER 1</h3>
-            <span>Administrador</span>
-          </div>
-        </div>
-        <nav>
-          <a href="../mesas/mesas_pedidos.html">Mesas</a>
-          <a href="../NewRapido/index.html">Rápido</a>
-          <a href="../domicilios/domicilios.html">Domicilios</a>
-          <a href="../caja/caja.html">Caja</a>
-          <a href="../inventario/index.html">Inventario</a>
-          <a class="active">Historial</a>
-          <a href="../menu/menu.html">Menú</a>
-        </nav>
-        <button class="logout" onclick="location.href = '../login/index.html'">Cerrar sesión</button>
-      </aside>
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">麺</div>
+                <div class="brand-info">
+                    <h3>USER 1</h3>
+                    <span class="mesero-label">Administrador</span>
+                </div>
+            </div>
 
-      <!-- MAIN -->
-      <main class="content">
-        <!-- HEADER -->
-        <header class="header">
-          <div>
-            <span class="breadcrumb" id="breadcrumb">履歴 · HISTORIAL</span>
-            <h1 id="pageTitle">Historial</h1>
-            <p id="pageSubtitle">Consulta ventas, mesas y turnos por fecha</p>
-          </div>
-          <div class="header-actions">
-            <button class="btn-language" id="langToggle">中文</button>
-            <button class="btn-primary" id="exportBtn">↓ Exportar</button>
-          </div>
-        </header>
+            <nav>
+                <a href="../mesas/mesas_pedidos.html">Mesas</a>
+      <a href="../NewRapido/index.html">Rápido</a>
+      <a href="../domicilios/domicilios.html">Domicilios</a>
+      <a href="../caja/caja.html">Caja</a>
+      <a href="../inventario/index.html">Inventario</a>
+      <a class="active">Historial</a>
+      <a href="../menu/menu.html">Menú</a>
+            </nav>
 
-        <!-- STATS -->
-        <section class="stats">
-          <div class="stat">
-            <span id="statVentas">VENTAS HOY</span>
-            <h2 id="statVentasVal">$0</h2>
-            <small id="statVentasSub">del turno actual</small>
-          </div>
-          <div class="stat">
-            <span id="statMesas">MESAS</span>
-            <h2 id="statMesasVal">0</h2>
-            <small id="statMesasSub">pedidos de mesa</small>
-          </div>
-          <div class="stat">
-            <span id="statDomicilios">DOMICILIOS</span>
-            <h2 id="statDomiciliosVal">0</h2>
-            <small id="statDomiciliosSub">pedidos a domicilio</small>
-          </div>
-          <div class="stat">
-            <span id="statPromedio">TICKET PROMEDIO</span>
-            <h2 id="statPromedioVal">$0</h2>
-            <small id="statPromedioSub">por pedido</small>
-          </div>
-        </section>
+            <button class="logout" onclick="location.href = '../login/index.html'"><i class='bx bx-log-out'></i> Salir</button>
+        </aside>
 
-        <!-- FILTERS -->
-        <section class="filters">
-  <input type="text" id="searchInput" placeholder="Buscar pedido, mesa o cajero..." />
-  
-  <select id="filterTipo">
-    <option value="todos">Todos los tipos</option>
-    <option value="mesa">Mesas</option>
-    <option value="domicilio">Domicilios</option>
-    <option value="rapido">Rápido</option>
-  </select>
+        <main class="content">
+            <header class="header">
+                <div class="header-titles">
+                    <span class="breadcrumb">Administración</span>
+                    <h1>Historial de Ventas</h1>
+                </div>
+                <button class="btn-primary" id="exportBtn"><i class='bx bx-export'></i> Exportar CSV</button>
+            </header>
 
-  <div class="date-filter">
-    <input type="date" id="filterFecha" />
-    <span>—</span>
-    <input type="date" id="filterFechaFin" />
-  </div>
-  
-  <div class="tabs">
-    <button class="active" data-estado="todos" id="tabTodos">Todos</button>
-    <button data-estado="cobrado" id="tabCobrado">Cobrados</button>
-    <button data-estado="pendiente" id="tabPendiente">Pendientes</button>
-    <button data-estado="cancelado" id="tabCancelado">Cancelados</button>
-  </div>
-</section>
+            <section class="stats">
+                <div class="stat"><span>Ventas Hoy</span><h2 id="statVentasVal">$ 0</h2></div>
+                <div class="stat"><span>Mesas</span><h2 id="statMesasVal">0</h2></div>
+                <div class="stat"><span>Domicilios</span><h2 id="statDomiciliosVal">0</h2></div>
+                <div class="stat"><span>Ticket Promedio</span><h2 id="statPromedioVal">$ 0</h2></div>
+            </section>
 
-        <!-- TABLE -->
-        <section class="table-wrapper">
-          <div class="table-head">
-            <span id="thId">ID</span>
-            <span id="thFecha">SERVICIO</span>
-            <span id="thItems">ITEMS</span>
-            <span id="thTotal">TOTAL</span>
-            <span id="thEstado">HORA</span>
-            <span></span>
-          </div>
-          <div class="table-body" id="tableBody"></div>
-        </section>
-      </main>
+            <section class="filter-bar">
+                <div class="search-container">
+                    <i class='bx bx-search'></i>
+                    <input type="text" id="searchInput" placeholder="Buscar por cliente, mesa o ID...">
+                </div>
+                
+                <div class="filter-group">
+                    <select id="filterTipo" class="minimal-select">
+                        <option value="todos">Todos los tipos</option>
+                        <option value="mesa">Mesas</option>
+                        <option value="domicilio">Domicilios</option>
+                        <option value="rapido">Rápido</option>
+                    </select>
+                    <div class="date-range">
+                        <input type="date" id="filterFecha">
+                        <span class="sep">a</span>
+                        <input type="date" id="filterFechaFin">
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" data-estado="todos">Todos</button>
+                    <button class="tab-btn" data-estado="cobrado">Cobrados</button>
+                    <button class="tab-btn" data-estado="pendiente">Pendientes</button>
+                    <button class="tab-btn" data-estado="cancelado">Cancelados</button>
+                </div>
+            </section>
+
+            <section class="cards-grid" id="cardsContainer"></section>
+        </main>
     </div>
 
-    <!-- MODAL DETALLE -->
     <div class="modal-overlay hidden" id="modalOverlay">
-      <div class="modal">
-        <div class="modal-header">
-          <div>
-            <h2 id="modalTitle">Detalle del pedido</h2>
-            <span id="modalId" class="modal-id"></span>
-          </div>
-          <button class="close-modal" id="closeModal">&times;</button>
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Detalle de Venta</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div id="modalContent"></div>
         </div>
-
-        <div class="modal-info-grid">
-          <div class="modal-info-item">
-            <span id="modalLabelTipo">Tipo</span>
-            <strong id="modalTipo">—</strong>
-          </div>
-          <div class="modal-info-item">
-            <span id="modalLabelHora">Hora</span>
-            <strong id="modalHora">—</strong>
-          </div>
-          <div class="modal-info-item">
-            <span id="modalLabelCajero">Cajero</span>
-            <strong id="modalCajero">—</strong>
-          </div>
-          <div class="modal-info-item">
-            <span id="modalLabelEstado">Estado</span>
-            <strong id="modalEstado">—</strong>
-          </div>
-        </div>
-
-        <div class="modal-items">
-          <h3 id="modalLabelItems">Productos del pedido</h3>
-          <ul id="modalItems"></ul>
-        </div>
-
-        <div class="modal-total">
-          <span id="modalLabelTotal">Total</span>
-          <strong id="modalTotal">$0</strong>
-        </div>
-
-        <div class="modal-actions">
-          <button class="btn-cerrar" id="btnCerrarModal">Cerrar</button>
-          <button class="btn-imprimir" id="btnImprimir">Imprimir</button>
-        </div>
-      </div>
     </div>
 
-
-  </body>
+    <script src="historial.js"></script>
+</body>
 </html>
